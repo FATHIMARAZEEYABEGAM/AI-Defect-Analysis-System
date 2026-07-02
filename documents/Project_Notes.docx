@@ -1,0 +1,33 @@
+Project Name:
+AI Powered Defect Analysis System
+
+Goal:
+Develop an AI assistant that accepts bug reports,
+searches historical defects using RAG,
+detects duplicate bugs,
+analyzes logs,
+identifies possible root causes,
+and suggests fixes.
+
+Tech Stack (Initial):
+Frontend:
+HTML
+CSS
+JavaScript
+
+Backend:
+Python
+FastAPI
+
+AI:
+Sentence Transformers
+LangChain
+
+Vector Database:
+ChromaDB
+
+Database:
+SQLite
+
+Version Control:
+GitHub

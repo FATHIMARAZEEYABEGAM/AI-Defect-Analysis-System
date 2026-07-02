@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Defect Analysis System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🐞 AI Powered Defect Analysis System</h1>
+
+    <p class="subtitle">
+        Submit Bug Reports, Stack Traces and Error Logs
+    </p>
+
+    <form id="bugForm">
+
+        <label>Bug Title</label>
+
+        <input
+            type="text"
+            id="title"
+            placeholder="Enter Bug Title"
+            required
+        >
+
+        <label>Bug Description</label>
+
+        <textarea
+            id="description"
+            rows="8"
+            placeholder="Paste bug description here..."
+            required
+        ></textarea>
+
+        <label>Upload Bug Report</label>
+
+        <input
+            type="file"
+            id="bugReport"
+            accept=".txt,.pdf,.doc,.docx"
+        >
+
+        <label>Upload Log File</label>
+
+        <input
+            type="file"
+            id="logFile"
+            accept=".txt,.log"
+        >
+
+        <label>Upload Stack Trace</label>
+
+        <input
+            type="file"
+            id="stackTrace"
+            accept=".txt,.log"
+        >
+
+        <button type="submit">
+            Submit Bug
+        </button>
+
+    </form>
+
+    <div id="message"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
