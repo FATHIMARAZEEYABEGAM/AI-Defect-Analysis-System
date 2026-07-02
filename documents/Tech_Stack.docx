@@ -1,0 +1,39 @@
+AI-Powered Defect Analysis System – Tech Stack
+1. Frontend Technologies
+HTML5
+CSS3
+JavaScript (ES6)
+2. Backend Technologies
+Python 3.13
+FastAPI
+Uvicorn
+3. Artificial Intelligence & NLP
+Sentence Transformers
+Model: all-MiniLM-L6-v2
+Semantic Similarity Search
+4. Retrieval-Augmented Generation (RAG)
+Embedding Generation
+Semantic Retrieval
+Historical Bug Knowledge Base
+5. Vector Database
+ChromaDB (Persistent Vector Database)
+6. Data Processing
+Pandas
+NumPy
+7. Bug Datasets
+Mozilla Bug Reports
+Apache Bug Reports
+Eclipse Bug Reports
+(Source: Kaggle)
+8. Development Tools
+Visual Studio Code
+Git
+GitHub
+9. Operating System
+Windows 11
+10. Future Enhancements
+Multi-Agent Analysis
+Duplicate Bug Detection
+Root Cause Analysis
+AI-Based Remediation Suggestions
+Analytics Dashboard
