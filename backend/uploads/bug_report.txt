@@ -1,0 +1,37 @@
+BUG REPORT
+
+Bug ID: BR-1001
+
+Title:
+Application Crashes After Login
+
+Project:
+AI Powered Defect Analysis System
+
+Priority:
+High
+
+Severity:
+Critical
+
+Environment:
+Windows 11
+Google Chrome Version 138
+
+Steps to Reproduce:
+
+1. Open the application.
+2. Enter valid username and password.
+3. Click the Login button.
+4. Application crashes immediately.
+
+Expected Result:
+
+The user should successfully log in and reach the dashboard.
+
+Actual Result:
+
+The application crashes without any error message.
+
+Status:
+Open

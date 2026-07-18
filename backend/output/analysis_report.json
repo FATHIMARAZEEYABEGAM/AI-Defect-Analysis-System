@@ -1,0 +1,21 @@
+{
+    "bug_title": "Application Crashes After Login",
+    "bug_description": "The application crashes immediately after login due to a NullPointerException. Database connection timeout occurs during session initialization.",
+    "generated_time": "2026-07-18 11:24:34.176222",
+    "triage_agent": {
+        "severity": "Critical",
+        "priority": "High",
+        "affected_component": "Authentication Module",
+        "confidence": "98%",
+        "reasoning": "The issue affects user authentication and prevents users from accessing the application."
+    },
+    "log_analysis_agent": {
+        "exception_type": "NullPointerException",
+        "failure_point": "LoginController.java",
+        "affected_code_path": "Authentication Module",
+        "error_category": "Runtime Exception",
+        "confidence": "98%",
+        "reasoning": "A null object reference was accessed during the login process."
+    },
+    "similar_historical_bugs": []
+}
