@@ -1,6 +1,6 @@
 # ==========================================================
 # AI Powered Defect Analysis System
-# Milestone 2 - FastAPI Backend
+# Milestone 3 - FastAPI Backend
 # ==========================================================
 
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
@@ -9,6 +9,7 @@ from sentence_transformers import SentenceTransformer
 import chromadb
 import shutil
 import os
+import json
 from datetime import datetime
 
 # ==========================================================
@@ -17,20 +18,19 @@ from datetime import datetime
 
 from agents.triage_agent import TriageAgent
 from agents.log_analysis_agent import LogAnalysisAgent
-from agents.orchestrator import Orchestrator
+from agents.root_cause_agent import RootCauseAgent
+from agents.duplicate_agent import DuplicateDetectionAgent
+from agents.remediation_agent import RemediationAgent
+from agents.orchestrator import MultiAgentOrchestrator
 
 # ==========================================================
 # FastAPI Application
 # ==========================================================
 
 app = FastAPI(
-
     title="AI Powered Defect Analysis System",
-
-    description="Milestone 2 - Multi-Agent AI Defect Analysis",
-
-    version="2.0"
-
+    description="Milestone 3 - Multi-Agent AI Defect Analysis",
+    version="3.0"
 )
 
 # ==========================================================
@@ -38,17 +38,11 @@ app = FastAPI(
 # ==========================================================
 
 app.add_middleware(
-
     CORSMiddleware,
-
     allow_origins=["*"],
-
     allow_credentials=True,
-
     allow_methods=["*"],
-
     allow_headers=["*"]
-
 )
 
 # ==========================================================
@@ -56,8 +50,10 @@ app.add_middleware(
 # ==========================================================
 
 UPLOAD_FOLDER = "uploads"
+REPORT_FOLDER = "reports"
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+os.makedirs(REPORT_FOLDER, exist_ok=True)
 
 # ==========================================================
 # Load Embedding Model
@@ -78,7 +74,6 @@ print("=" * 60)
 print("Connecting to ChromaDB...")
 
 client = chromadb.PersistentClient(path="../chroma_db")
-
 collection = client.get_collection("bug_reports")
 
 print("Connected Successfully")
@@ -88,13 +83,14 @@ print("Connected Successfully")
 # ==========================================================
 
 triage_agent = TriageAgent()
-
 log_agent = LogAnalysisAgent()
-
-orchestrator = Orchestrator()
+root_cause_agent = RootCauseAgent()
+duplicate_agent = DuplicateDetectionAgent()
+remediation_agent = RemediationAgent()
+orchestrator = MultiAgentOrchestrator()
 
 print("=" * 60)
-print("System Ready")
+print("Milestone 3 AI Agents Loaded Successfully")
 print("=" * 60)
 
 # ==========================================================
@@ -102,17 +98,11 @@ print("=" * 60)
 # ==========================================================
 
 ALLOWED_EXTENSIONS = [
-
     ".txt",
-
     ".log",
-
     ".pdf",
-
     ".doc",
-
     ".docx"
-
 ]
 
 # ==========================================================
@@ -120,9 +110,7 @@ ALLOWED_EXTENSIONS = [
 # ==========================================================
 
 def validate_file(filename):
-
     extension = os.path.splitext(filename)[1].lower()
-
     return extension in ALLOWED_EXTENSIONS
 
 # ==========================================================
@@ -130,80 +118,58 @@ def validate_file(filename):
 # ==========================================================
 
 @app.get("/")
-
 def home():
 
     return {
-
         "project": "AI Powered Defect Analysis System",
-
-        "version": "2.0",
-
-        "milestone": "Milestone 2",
-
+        "version": "3.0",
+        "milestone": "Milestone 3",
         "status": "Running",
-
         "embedding_model": "all-MiniLM-L6-v2",
-
         "vector_database": "ChromaDB",
-
         "framework": "FastAPI",
-
         "agents": [
-
             "Triage Agent",
-
             "Log Analysis Agent",
-
+            "Root Cause Agent",
+            "Duplicate Detection Agent",
+            "Remediation Agent",
             "Multi-Agent Orchestrator"
-
         ],
-
         "time": str(datetime.now())
-
     }
 
 # ==========================================================
-# Health Check API
+# Health API
 # ==========================================================
 
 @app.get("/health")
-
 def health():
 
     return {
-
         "status": "Healthy",
-
         "backend": "Running",
-
         "database": "Connected",
-
         "embedding_model": "Loaded",
-
         "triage_agent": "Active",
-
         "log_analysis_agent": "Active",
-
+        "root_cause_agent": "Active",
+        "duplicate_agent": "Active",
+        "remediation_agent": "Active",
         "orchestrator": "Active"
-
     }
 
 # ==========================================================
-# Upload Bug API
-# (Continues in Part 2)
+# Upload API
 # ==========================================================
+
 @app.post("/upload")
 async def upload_bug(
 
     bug_title: str = Form(...),
-
     bug_description: str = Form(...),
-
     bug_report: UploadFile = File(...),
-
     log_file: UploadFile = File(...),
-
     stack_trace: UploadFile = File(...)
 
 ):
@@ -215,13 +181,9 @@ async def upload_bug(
         # ==================================================
 
         uploaded_files = [
-
             bug_report,
-
             log_file,
-
             stack_trace
-
         ]
 
         for file in uploaded_files:
@@ -229,14 +191,14 @@ async def upload_bug(
             if not validate_file(file.filename):
 
                 raise HTTPException(
-
                     status_code=400,
-
                     detail=f"Invalid File Type : {file.filename}"
-
                 )
 
         # ==================================================
+        # Continue in Part 2
+        # ==================================================
+                # ==================================================
         # Save Uploaded Files
         # ==================================================
 
@@ -245,22 +207,12 @@ async def upload_bug(
         for file in uploaded_files:
 
             file_path = os.path.join(
-
                 UPLOAD_FOLDER,
-
                 file.filename
-
             )
 
             with open(file_path, "wb") as buffer:
-
-                shutil.copyfileobj(
-
-                    file.file,
-
-                    buffer
-
-                )
+                shutil.copyfileobj(file.file, buffer)
 
             saved_files.append(file.filename)
 
@@ -269,23 +221,15 @@ async def upload_bug(
         # ==================================================
 
         log_path = os.path.join(
-
             UPLOAD_FOLDER,
-
             log_file.filename
-
         )
 
         with open(
-
             log_path,
-
             "r",
-
             encoding="utf-8",
-
             errors="ignore"
-
         ) as file:
 
             log_text = file.read()
@@ -295,35 +239,25 @@ async def upload_bug(
         # ==================================================
 
         stack_path = os.path.join(
-
             UPLOAD_FOLDER,
-
             stack_trace.filename
-
         )
 
         with open(
-
             stack_path,
-
             "r",
-
             encoding="utf-8",
-
             errors="ignore"
-
         ) as file:
 
             stack_text = file.read()
 
         # ==================================================
-        # Generate Embedding
+        # Generate Query Embedding
         # ==================================================
 
         query_embedding = model.encode(
-
             bug_description
-
         ).tolist()
 
         # ==================================================
@@ -331,39 +265,22 @@ async def upload_bug(
         # ==================================================
 
         results = collection.query(
-
             query_embeddings=[query_embedding],
-
             n_results=5
-
         )
 
         documents = results["documents"][0]
-
         distances = results["distances"][0]
 
         similar_bugs = []
 
-        for doc, distance in zip(
+        for doc, distance in zip(documents, distances):
 
-            documents,
-
-            distances
-
-        ):
-
-            similarity = round(
-
-                (1 - distance) * 100,
-
-                2
-
-            )
+            similarity = round((1 - distance) * 100, 2)
 
             similar_bugs.append({
 
                 "similarity": similarity,
-
                 "bug": doc
 
             })
@@ -373,11 +290,8 @@ async def upload_bug(
         # ==================================================
 
         triage_result = triage_agent.analyze(
-
             bug_title,
-
             bug_description
-
         )
 
         # ==================================================
@@ -385,82 +299,118 @@ async def upload_bug(
         # ==================================================
 
         log_result = log_agent.analyze(
-
             log_text,
-
             stack_text
+        )
 
+        # ==================================================
+        # Run Root Cause Agent
+        # ==================================================
+
+        root_result = root_cause_agent.analyze(
+            bug_description,
+            log_result,
+            similar_bugs
+        )
+
+        # ==================================================
+        # Run Duplicate Detection Agent
+        # ==================================================
+
+        duplicate_result = duplicate_agent.detect_duplicates(
+            similar_bugs
+        )
+
+        # ==================================================
+        # Run Remediation Agent
+        # ==================================================
+
+        remediation_result = remediation_agent.generate_remediation(
+            root_result["root_cause"],
+            duplicate_result["duplicate_matches"]
         )
 
         # ==================================================
         # Continue in Part 3
         # ==================================================
                 # ==================================================
-        # Multi-Agent Orchestrator
+        # Run Multi-Agent Orchestrator
         # ==================================================
 
-        final_report = orchestrator.combine(
+        final_report = orchestrator.analyze_bug(
 
-            bug_title=bug_title,
-
-            bug_description=bug_description,
-
-            triage_result=triage_result,
-
-            log_result=log_result,
-
-            similar_bugs=similar_bugs
+            bug_title,
+            bug_description,
+            log_text,
+            stack_text,
+            similar_bugs
 
         )
 
         # ==================================================
-        # Save Analysis Report
+        # Save Report as JSON
         # ==================================================
 
-        report_path = orchestrator.save_report(final_report)
+        report_name = (
+
+            bug_title.replace(" ", "_")
+
+            + "_"
+
+            + datetime.now().strftime("%Y%m%d_%H%M%S")
+
+            + ".json"
+
+        )
+
+        report_path = os.path.join(
+
+            REPORT_FOLDER,
+
+            report_name
+
+        )
+
+        with open(
+
+            report_path,
+
+            "w",
+
+            encoding="utf-8"
+
+        ) as file:
+
+            json.dump(
+
+                final_report,
+
+                file,
+
+                indent=4
+
+            )
 
         # ==================================================
         # AI Bug Summary
         # ==================================================
 
         bug_summary = (
-            "The submitted bug has been analyzed using the "
-            "Triage Agent, Log Analysis Agent and semantic "
-            "search over historical defects."
+
+            "The submitted defect was analyzed using "
+
+            "five AI agents including "
+
+            "Triage, Log Analysis, Root Cause, "
+
+            "Duplicate Detection and "
+
+            "Remediation."
+
         )
 
         # ==================================================
-        # Root Cause Analysis
-        # ==================================================
-
-        root_cause = [
-
-            triage_result["reasoning"],
-
-            log_result["reasoning"]
-
-        ]
-
-        # ==================================================
-        # AI Suggested Resolution
-        # ==================================================
-
-        recommended_solution = [
-
-            "Verify the identified failure point.",
-
-            "Fix the detected exception.",
-
-            "Review the affected component.",
-
-            "Compare with similar historical bugs.",
-
-            "Retest the application after applying the fix."
-
-        ]
-
-        # ==================================================
-        # Return Final JSON Response
+        # Return Final Response
         # ==================================================
 
         return {
@@ -473,93 +423,25 @@ async def upload_bug(
 
             "bug_summary": bug_summary,
 
-            "errors_detected": [
+            "triage": triage_result,
 
-                log_result["exception_type"],
+            "log_analysis": log_result,
 
-                log_result["error_category"]
+            "root_cause": root_result,
 
-            ],
+            "duplicate_detection": duplicate_result,
 
-            "root_cause": root_cause,
+            "remediation": remediation_result,
 
-            "ai_prediction": {
+            "similar_bugs": similar_bugs,
 
-                "severity": triage_result["severity"],
+            "uploaded_files": saved_files,
 
-                "priority": triage_result["priority"],
+            "analysis_report": final_report,
 
-                "confidence": triage_result["confidence"],
+            "saved_report": report_path,
 
-                "risk_level": (
-
-                    "High"
-
-                    if triage_result["severity"] == "Critical"
-
-                    else "Medium"
-
-                ),
-
-                "estimated_fix_time": (
-
-                    "2-4 Hours"
-
-                    if triage_result["severity"] == "Critical"
-
-                    else "1-2 Days"
-
-                )
-
-            },
-
-            "affected_component":
-
-                triage_result["affected_component"],
-
-            "reasoning":
-
-                triage_result["reasoning"],
-
-            "exception_type":
-
-                log_result["exception_type"],
-
-            "failure_point":
-
-                log_result["failure_point"],
-
-            "affected_code_path":
-
-                log_result["affected_code_path"],
-
-            "error_category":
-
-                log_result["error_category"],
-
-            "recommended_solution":
-
-                recommended_solution,
-
-            "uploaded_files":
-
-                saved_files,
-
-            "similar_bugs":
-
-                similar_bugs,
-
-            "analysis_report":
-
-                final_report,
-
-            "saved_report":
-
-                report_path,
-
-            "analysis_time":
-
-                str(datetime.now())
+            "analysis_time": str(datetime.now())
 
         }
 

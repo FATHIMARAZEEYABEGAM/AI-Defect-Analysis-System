@@ -1,7 +1,7 @@
 {
-    "bug_title": "Application Crashes After Login",
-    "bug_description": "The application crashes immediately after login due to a NullPointerException. Database connection timeout occurs during session initialization.",
-    "generated_time": "2026-07-18 11:24:34.176222",
+    "bug_title": "Application crashes after login",
+    "bug_description": "Application crashes after immediate login",
+    "generated_time": "2026-07-21 18:36:06.325398",
     "triage_agent": {
         "severity": "Critical",
         "priority": "High",
