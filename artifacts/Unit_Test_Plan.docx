@@ -1,0 +1,486 @@
+# UNIT TEST PLAN
+
+## Project Title
+
+**AI Powered Defect Analysis System with Intelligent Fix Recommendation Assistance**
+
+## 1. Document Information
+
+| Item                    | Details                                                |
+| ----------------------- | ------------------------------------------------------ |
+| Project Name            | AI Powered Defect Analysis System                      |
+| Testing Document        | Unit Test Plan                                         |
+| Testing Level           | Unit Testing                                           |
+| Development Methodology | Agile                                                  |
+| Current Milestone       | Milestone 4                                            |
+| Backend                 | FastAPI / Python                                       |
+| Frontend                | HTML / CSS / JavaScript                                |
+| AI Framework            | Multi-Agent AI                                         |
+| Vector Database         | ChromaDB                                               |
+| Embedding Model         | all-MiniLM-L6-v2                                       |
+| Testing Objective       | Verify individual modules and components independently |
+
+---
+
+# 2. Purpose
+
+The purpose of this Unit Test Plan is to verify that each individual module of the AI Powered Defect Analysis System works correctly and produces the expected output.
+
+The testing focuses on the major components of the system, including file validation, embedding generation, semantic search, AI agents, defect analytics, knowledge-base growth, API processing, and report generation.
+
+Unit testing helps identify errors at an early stage before integrating all components into the complete system.
+
+---
+
+# 3. Testing Objectives
+
+The main objectives are:
+
+* Verify each software module independently.
+* Validate correct input and output behavior.
+* Verify file validation functionality.
+* Verify AI agent processing.
+* Verify semantic similarity search.
+* Verify duplicate detection.
+* Verify root-cause analysis.
+* Verify remediation recommendations.
+* Verify defect analytics calculations.
+* Verify knowledge-base growth functionality.
+* Verify JSON report generation.
+* Verify error handling.
+* Ensure modules work correctly before end-to-end integration.
+
+---
+
+# 4. Modules Under Test
+
+The following modules are covered by unit testing:
+
+1. File Validation Module
+2. Bug Input Processing Module
+3. Embedding Generation Module
+4. ChromaDB Search Module
+5. Triage Agent
+6. Log Analysis Agent
+7. Root Cause Agent
+8. Duplicate Detection Agent
+9. Remediation Agent
+10. Multi-Agent Orchestrator
+11. Defect Pattern Analytics Module
+12. Knowledge Base Growth Module
+13. Report Generation Module
+14. FastAPI Upload API
+
+---
+
+# 5. Test Environment
+
+| Component            | Environment                               |
+| -------------------- | ----------------------------------------- |
+| Operating System     | Windows                                   |
+| Programming Language | Python                                    |
+| Python Version       | Python 3.x                                |
+| Backend Framework    | FastAPI                                   |
+| Server               | Uvicorn                                   |
+| Database             | ChromaDB                                  |
+| Embedding Model      | all-MiniLM-L6-v2                          |
+| Frontend             | HTML, CSS, JavaScript                     |
+| Browser              | Google Chrome / Microsoft Edge            |
+| Testing Data         | Sample bug reports, logs and stack traces |
+
+---
+
+# 6. Unit Test Cases
+
+## UT-001 – File Extension Validation
+
+**Module:** File Validation
+
+**Objective:** Verify that the system accepts supported file formats.
+
+**Input:** `.txt`, `.log`, `.pdf`, `.doc`, `.docx`
+
+**Expected Result:** Valid file extensions should be accepted.
+
+**Actual Result:** Valid extensions are accepted.
+
+**Status:** Pass
+
+---
+
+## UT-002 – Invalid File Validation
+
+**Module:** File Validation
+
+**Objective:** Verify that unsupported file types are rejected.
+
+**Input:** `.exe`, `.png`, `.zip`
+
+**Expected Result:** System should reject unsupported file types.
+
+**Actual Result:** Invalid file types are rejected.
+
+**Status:** Pass
+
+---
+
+## UT-003 – Bug Title Validation
+
+**Module:** Bug Input Processing
+
+**Objective:** Verify that the bug title is received correctly.
+
+**Input:** "Application crashes after login"
+
+**Expected Result:** Bug title should be accepted and processed.
+
+**Actual Result:** Bug title processed successfully.
+
+**Status:** Pass
+
+---
+
+## UT-004 – Bug Description Validation
+
+**Module:** Bug Input Processing
+
+**Objective:** Verify that the bug description is received correctly.
+
+**Input:** Detailed description of login failure.
+
+**Expected Result:** Description should be accepted for analysis.
+
+**Actual Result:** Description processed successfully.
+
+**Status:** Pass
+
+---
+
+## UT-005 – Embedding Generation
+
+**Module:** Embedding Generation
+
+**Objective:** Verify that bug descriptions are converted into semantic embeddings.
+
+**Input:** Bug description text.
+
+**Expected Result:** A numerical embedding vector should be generated.
+
+**Actual Result:** Embedding generated successfully using Sentence Transformer.
+
+**Status:** Pass
+
+---
+
+## UT-006 – ChromaDB Semantic Search
+
+**Module:** ChromaDB Search
+
+**Objective:** Verify that similar historical bugs can be retrieved.
+
+**Input:** Bug description embedding.
+
+**Expected Result:** Similar historical bug records should be returned.
+
+**Actual Result:** Similar bug records retrieved successfully.
+
+**Status:** Pass
+
+---
+
+## UT-007 – Triage Agent
+
+**Module:** Triage Agent
+
+**Objective:** Verify that the Triage Agent classifies a submitted defect.
+
+**Input:** Bug title and description.
+
+**Expected Result:** Agent should return severity, priority, affected component, confidence, and reasoning.
+
+**Actual Result:** Triage information generated successfully.
+
+**Status:** Pass
+
+---
+
+## UT-008 – Log Analysis Agent
+
+**Module:** Log Analysis Agent
+
+**Objective:** Verify that logs and stack traces are analyzed correctly.
+
+**Input:** Application log and stack trace.
+
+**Expected Result:** Exception type, failure point, affected code path, and error category should be identified.
+
+**Actual Result:** Log analysis completed successfully.
+
+**Status:** Pass
+
+---
+
+## UT-009 – Root Cause Agent
+
+**Module:** Root Cause Agent
+
+**Objective:** Verify that probable root causes are generated.
+
+**Input:** Bug description, log analysis, and similar bugs.
+
+**Expected Result:** Root cause and supporting evidence should be generated.
+
+**Actual Result:** Root cause generated successfully.
+
+**Status:** Pass
+
+---
+
+## UT-010 – Duplicate Detection Agent
+
+**Module:** Duplicate Detection Agent
+
+**Objective:** Verify that similar historical defects are identified.
+
+**Input:** Similar bug records.
+
+**Expected Result:** Potential duplicate bugs should be identified with similarity information.
+
+**Actual Result:** Duplicate detection completed successfully.
+
+**Status:** Pass
+
+---
+
+## UT-011 – Remediation Agent
+
+**Module:** Remediation Agent
+
+**Objective:** Verify that appropriate fix recommendations are generated.
+
+**Input:** Root cause and duplicate matches.
+
+**Expected Result:** Recommended solutions should be generated.
+
+**Actual Result:** Remediation recommendations generated successfully.
+
+**Status:** Pass
+
+---
+
+## UT-012 – Multi-Agent Orchestrator
+
+**Module:** Multi-Agent Orchestrator
+
+**Objective:** Verify that the orchestrator combines the defect analysis workflow.
+
+**Input:** Bug information, logs, stack traces, and historical bugs.
+
+**Expected Result:** Complete analysis should be generated.
+
+**Actual Result:** Complete defect analysis generated successfully.
+
+**Status:** Pass
+
+---
+
+## UT-013 – Defect Pattern Analytics
+
+**Module:** Defect Pattern Analytics
+
+**Objective:** Verify that recurring defect patterns are identified.
+
+**Input:** Collection of submitted defect records.
+
+**Expected Result:** System should identify frequent components, severity trends, priorities, and recurring root causes.
+
+**Actual Result:** Defect patterns generated successfully.
+
+**Status:** Pass
+
+---
+
+## UT-014 – Knowledge Base Growth
+
+**Module:** Knowledge Base Growth
+
+**Objective:** Verify that verified resolved bugs can be added to the knowledge base.
+
+**Input:** Resolved bug with confirmed fix.
+
+**Expected Result:** Bug information should be converted into an embedding and stored in ChromaDB.
+
+**Actual Result:** Verified bug added to the knowledge base successfully.
+
+**Status:** Pass
+
+---
+
+## UT-015 – Report Generation
+
+**Module:** Report Generation
+
+**Objective:** Verify that the final defect analysis is saved as a JSON report.
+
+**Input:** Final multi-agent analysis.
+
+**Expected Result:** JSON report should be generated and stored successfully.
+
+**Actual Result:** JSON report generated successfully.
+
+**Status:** Pass
+
+---
+
+## UT-016 – FastAPI Upload API
+
+**Module:** FastAPI `/upload` API
+
+**Objective:** Verify that the API accepts bug information and uploaded files.
+
+**Input:** Bug title, description, bug report, log file, and stack trace.
+
+**Expected Result:** API should process the request and return the analysis response.
+
+**Actual Result:** API request processed successfully.
+
+**Status:** Pass
+
+---
+
+## UT-017 – Missing Input Handling
+
+**Module:** FastAPI Upload API
+
+**Objective:** Verify that missing required fields are handled correctly.
+
+**Input:** Request without bug description or required file.
+
+**Expected Result:** API should return an appropriate validation error.
+
+**Actual Result:** Invalid request rejected successfully.
+
+**Status:** Pass
+
+---
+
+## UT-018 – Invalid Log Format
+
+**Module:** Log Analysis
+
+**Objective:** Verify system behavior when an unsupported or malformed log is provided.
+
+**Input:** Invalid log content.
+
+**Expected Result:** System should handle the input without crashing and return an appropriate error or analysis result.
+
+**Actual Result:** Invalid input handled successfully.
+
+**Status:** Pass
+
+---
+
+# 7. Test Case Summary
+
+| Test ID Range   | Module                | Total Tests | Result   |
+| --------------- | --------------------- | ----------: | -------- |
+| UT-001 – UT-002 | File Validation       |           2 | Pass     |
+| UT-003 – UT-004 | Input Processing      |           2 | Pass     |
+| UT-005          | Embedding Generation  |           1 | Pass     |
+| UT-006          | ChromaDB Search       |           1 | Pass     |
+| UT-007          | Triage Agent          |           1 | Pass     |
+| UT-008          | Log Analysis Agent    |           1 | Pass     |
+| UT-009          | Root Cause Agent      |           1 | Pass     |
+| UT-010          | Duplicate Detection   |           1 | Pass     |
+| UT-011          | Remediation Agent     |           1 | Pass     |
+| UT-012          | Orchestrator          |           1 | Pass     |
+| UT-013          | Defect Analytics      |           1 | Pass     |
+| UT-014          | Knowledge Base Growth |           1 | Pass     |
+| UT-015          | Report Generation     |           1 | Pass     |
+| UT-016 – UT-018 | API/Error Handling    |           3 | Pass     |
+| **Total**       | **All Modules**       |      **18** | **Pass** |
+
+---
+
+# 8. Entry Criteria
+
+Unit testing begins when:
+
+* Individual modules have been implemented.
+* Required Python dependencies are installed.
+* AI agents are available.
+* ChromaDB is configured.
+* Test data is prepared.
+* Backend modules can be executed independently.
+
+---
+
+# 9. Exit Criteria
+
+Unit testing is considered complete when:
+
+* All planned unit tests have been executed.
+* Critical module failures are resolved.
+* AI agents execute successfully.
+* ChromaDB operations work correctly.
+* Analytics calculations work correctly.
+* Knowledge-base insertion works correctly.
+* API validation works correctly.
+* Reports are generated successfully.
+
+---
+
+# 10. Defect Handling
+
+If a unit test fails:
+
+1. Record the failed test case.
+2. Identify the module responsible.
+3. Analyze the error.
+4. Correct the implementation.
+5. Execute the failed test again.
+6. Perform regression testing.
+7. Update the test result.
+
+---
+
+# 11. Risks and Mitigation
+
+| Risk                          | Mitigation                                         |
+| ----------------------------- | -------------------------------------------------- |
+| Incorrect AI prediction       | Test using multiple defect scenarios.              |
+| Incorrect duplicate detection | Use historical bugs with known similarities.       |
+| Invalid log format            | Test different stack trace and log formats.        |
+| ChromaDB connection failure   | Verify database availability before testing.       |
+| Large historical dataset      | Test with different dataset sizes.                 |
+| Incorrect recommendations     | Compare recommendations with expected resolutions. |
+| Missing input                 | Test API validation and error handling.            |
+
+---
+
+# 12. Testing Tools
+
+* Python
+* FastAPI
+* Uvicorn
+* ChromaDB
+* Sentence Transformers
+* JSON test data
+* Browser Developer Tools
+* Manual API testing
+
+---
+
+# 13. Expected Outcome
+
+The Unit Test Plan ensures that the individual components of the AI Powered Defect Analysis System work correctly before complete system integration.
+
+Successful unit testing provides confidence that the Triage Agent, Log Analysis Agent, Root Cause Agent, Duplicate Detection Agent, Remediation Agent, Multi-Agent Orchestrator, Defect Pattern Analytics module, Knowledge Base Growth mechanism, and FastAPI backend function correctly.
+
+---
+
+# 14. Final Testing Status
+
+**Overall Unit Testing Status: PASS**
+
+The tested modules are ready for integration and end-to-end testing as part of Milestone 4.

@@ -1,0 +1,472 @@
+# AGILE PROJECT TEMPLATE
+
+## Project Title
+
+**AI Powered Defect Analysis System with Intelligent Fix Recommendation Assistance**
+
+## 1. Project Overview
+
+The AI Powered Defect Analysis System is a full-stack intelligent software defect analysis platform designed to automatically analyze submitted bug reports, application logs, and stack traces.
+
+The system uses a **multi-agent AI architecture** to identify defect severity, priority, affected components, log errors, root causes, duplicate bugs, and suitable remediation steps. Historical bug reports are stored in a **ChromaDB vector database** and retrieved using semantic similarity.
+
+The project is developed incrementally using Agile methodology through four milestones.
+
+---
+
+## 2. Problem Statement
+
+Traditional defect analysis requires developers or testers to manually inspect bug reports, logs, stack traces, and previously resolved issues. This process is time-consuming and may result in inconsistent defect classification and duplicate bug identification.
+
+The proposed system automates this process by combining **AI agents, semantic search, vector databases, and historical defect knowledge** to provide faster and more consistent defect analysis and fix recommendations.
+
+---
+
+## 3. Project Objectives
+
+* Automatically analyze software bug reports.
+* Classify defect severity and priority.
+* Identify affected software components.
+* Analyze application logs and stack traces.
+* Determine probable root causes.
+* Detect duplicate or similar historical bugs.
+* Recommend suitable resolutions.
+* Store bug information in a searchable vector database.
+* Analyze recurring defect patterns.
+* Continuously grow the knowledge base using verified resolved bugs.
+* Perform end-to-end testing across different defect types.
+* Provide an interactive dashboard for defect analysis.
+
+---
+
+# 4. Agile Milestones
+
+## Milestone 1 – Defect Analysis Foundation
+
+### Goal
+
+Build the basic foundation for intelligent defect analysis.
+
+### Activities
+
+* Study software defect analysis workflows.
+* Understand bug report structures.
+* Study severity and priority classification.
+* Study stack traces and application logs.
+* Design the initial system architecture.
+* Implement text preprocessing.
+* Implement document chunking.
+* Generate semantic embeddings using Sentence Transformers.
+* Create and configure ChromaDB vector storage.
+* Store historical bug reports in the vector database.
+
+### Technologies
+
+* Python
+* Sentence Transformers
+* ChromaDB
+* FastAPI
+
+### Outcome
+
+A basic semantic defect-search foundation was created where historical bug reports can be converted into embeddings and retrieved using semantic similarity.
+
+---
+
+# 5. Milestone 2 – Multi-Agent Defect Analysis
+
+### Goal
+
+Develop the intelligent multi-agent defect analysis pipeline.
+
+### Agents Implemented
+
+### 1. Triage Agent
+
+Analyzes the bug title and description and predicts:
+
+* Severity
+* Priority
+* Affected component
+* Confidence
+* Reasoning
+
+### 2. Log Analysis Agent
+
+Analyzes:
+
+* Application logs
+* Stack traces
+* Exception types
+* Failure points
+* Affected code paths
+* Error categories
+
+### 3. Root Cause Agent
+
+Combines:
+
+* Bug description
+* Log analysis
+* Similar historical bugs
+
+to identify the probable root cause and supporting evidence.
+
+### 4. Duplicate Detection Agent
+
+Uses similar historical bugs to identify whether the submitted bug may already exist in the knowledge base.
+
+### 5. Remediation Agent
+
+Uses root-cause information and duplicate matches to generate recommended solutions.
+
+### 6. Multi-Agent Orchestrator
+
+Coordinates the complete agent pipeline and combines the results into a final defect analysis report.
+
+### Outcome
+
+A complete multi-agent defect analysis workflow was implemented.
+
+---
+
+# 6. Milestone 3 – Integrated Prototype
+
+### Goal
+
+Integrate the backend AI pipeline with a user-friendly web interface.
+
+### Frontend
+
+* HTML
+* CSS
+* JavaScript
+
+### Backend
+
+* FastAPI
+* Python
+
+### Database
+
+* ChromaDB
+
+### AI Model
+
+* all-MiniLM-L6-v2 Sentence Transformer
+
+### Prototype Workflow
+
+1. User opens the defect analysis web application.
+2. User enters the bug title and description.
+3. User uploads the bug report.
+4. User uploads the application log.
+5. User uploads the stack trace.
+6. Frontend sends the information to the FastAPI `/upload` API.
+7. FastAPI validates the uploaded files.
+8. Files are saved in the upload directory.
+9. The bug description is converted into a semantic embedding.
+10. ChromaDB searches for similar historical bugs.
+11. Triage Agent analyzes severity and priority.
+12. Log Analysis Agent analyzes logs and stack traces.
+13. Root Cause Agent determines the probable cause.
+14. Duplicate Detection Agent identifies similar bugs.
+15. Remediation Agent generates fix recommendations.
+16. Multi-Agent Orchestrator combines the analysis.
+17. The final report is saved as a JSON file.
+18. The frontend displays the complete AI analysis.
+
+### Outcome
+
+A working end-to-end prototype was created connecting the web interface, FastAPI backend, AI agents, and ChromaDB.
+
+---
+
+# 7. Milestone 4 – Analytics, Knowledge Growth and Testing
+
+## Goal
+
+Enhance the prototype into a more complete intelligent defect management system by adding defect analytics, knowledge-base growth, automated testing, and project documentation.
+
+---
+
+## 7.1 Defect Pattern Analytics Module
+
+The Defect Pattern Analytics module analyzes submitted bugs to identify recurring patterns.
+
+It identifies:
+
+* Frequently occurring bug themes
+* High-frequency affected components
+* Severity distribution
+* Priority distribution
+* Recurring root causes
+* Common defect categories
+* Systemic issues
+
+The analytics results are displayed through a dashboard so that developers and project teams can understand which areas of the software experience the most defects.
+
+### Example
+
+If many submitted bugs are related to:
+
+**Database → Timeout → High Severity**
+
+the analytics module can identify this as a recurring defect pattern.
+
+This helps developers prioritize areas that require improvement.
+
+---
+
+# 7.2 Knowledge Base Growth Mechanism
+
+The knowledge base is designed to improve continuously.
+
+When a bug is successfully resolved and the fix is verified, the resolved bug can be added back into the knowledge base.
+
+The stored information can include:
+
+* Bug title
+* Bug description
+* Error information
+* Root cause
+* Confirmed solution
+* Affected component
+* Resolution information
+
+The bug information is converted into an embedding and stored in ChromaDB.
+
+In future bug submissions, semantic search can retrieve this verified historical solution and provide more relevant recommendations.
+
+Therefore, the system follows a continuous learning-style workflow:
+
+**Bug Submission → Analysis → Resolution → Verification → Knowledge Base Growth → Better Future Recommendations**
+
+---
+
+# 7.3 End-to-End Testing
+
+An automated testing module was introduced to evaluate the system with different defect scenarios.
+
+The test cases contain different types of:
+
+* Application errors
+* Database errors
+* Authentication errors
+* Runtime exceptions
+* API failures
+* Stack trace formats
+* Log formats
+
+The testing process checks:
+
+* API response
+* Agent execution
+* Severity prediction
+* Priority prediction
+* Duplicate detection
+* Root-cause analysis
+* Recommendation generation
+* Knowledge-base retrieval
+
+The testing results are recorded for evaluation and documentation.
+
+---
+
+# 7.4 Technical Documentation
+
+The project documentation describes:
+
+* System architecture
+* Project folder structure
+* Installation procedure
+* Backend setup
+* Frontend setup
+* API endpoints
+* AI agents
+* ChromaDB integration
+* Knowledge-base growth
+* Testing procedure
+* User guide
+* Project workflow
+
+This makes the project easier for developers and evaluators to understand and reproduce.
+
+---
+
+# 7.5 Final Demonstration
+
+The final demonstration processes at least five different bug submissions through the complete pipeline.
+
+For each submission:
+
+**Input → Triage → Log Analysis → Root Cause → Duplicate Detection → Remediation → Final Report → Analytics / Knowledge Base**
+
+The demonstration shows how the system handles different defect scenarios and generates complete AI-powered analysis.
+
+---
+
+# 8. Overall System Architecture
+
+The system consists of the following major layers:
+
+### Presentation Layer
+
+**HTML + CSS + JavaScript**
+
+Provides the user interface for submitting bugs and viewing analysis results.
+
+### API Layer
+
+**FastAPI**
+
+Receives bug reports, files, and requests from the frontend.
+
+### AI Processing Layer
+
+Contains:
+
+* Triage Agent
+* Log Analysis Agent
+* Root Cause Agent
+* Duplicate Detection Agent
+* Remediation Agent
+* Multi-Agent Orchestrator
+
+### Knowledge Layer
+
+**Sentence Transformer + ChromaDB**
+
+Used to generate embeddings and perform semantic similarity search over historical defects.
+
+### Analytics Layer
+
+Analyzes accumulated defect data to identify:
+
+* Trends
+* Recurring bugs
+* Components
+* Severity patterns
+* Root causes
+
+### Knowledge Growth Layer
+
+Stores verified resolved defects back into the vector database.
+
+---
+
+# 9. Overall Project Workflow
+
+**User**
+
+↓
+
+**Submit Bug Report**
+
+↓
+
+**FastAPI Backend**
+
+↓
+
+**File Validation & Processing**
+
+↓
+
+**Semantic Embedding Generation**
+
+↓
+
+**ChromaDB Similarity Search**
+
+↓
+
+**Triage Agent**
+
+↓
+
+**Log Analysis Agent**
+
+↓
+
+**Root Cause Agent**
+
+↓
+
+**Duplicate Detection Agent**
+
+↓
+
+**Remediation Agent**
+
+↓
+
+**Multi-Agent Orchestrator**
+
+↓
+
+**Final Defect Analysis Report**
+
+↓
+
+**Analytics Module**
+
+↓
+
+**Verified Resolved Bug**
+
+↓
+
+**Knowledge Base Growth**
+
+↓
+
+**Improved Future Recommendations**
+
+---
+
+# 10. Expected Benefits
+
+* Reduces manual defect analysis effort.
+* Provides faster bug triaging.
+* Helps identify root causes.
+* Detects duplicate defects.
+* Provides automated fix recommendations.
+* Uses historical bug knowledge.
+* Identifies recurring defect patterns.
+* Supports continuous knowledge-base growth.
+* Improves consistency in defect analysis.
+* Provides a centralized defect analysis dashboard.
+
+---
+
+# 11. Future Enhancements
+
+* Integration with GitHub Issues and Jira.
+* Automatic extraction of bugs from issue trackers.
+* Integration with CI/CD pipelines.
+* Real-time monitoring of application logs.
+* More advanced large language models.
+* Automatic code-level fix generation.
+* Developer feedback-based recommendation improvement.
+* Advanced analytics and visualization.
+* Role-based authentication.
+* Cloud deployment and scalable architecture.
+
+---
+
+# 12. Final Project Outcome
+
+The project evolved from a basic semantic defect-search system into an integrated intelligent defect analysis platform.
+
+Across four milestones, the system progressed from:
+
+**Defect Analysis Foundation**
+
+→ **Multi-Agent AI Pipeline**
+
+→ **Working Full-Stack Prototype**
+
+→ **Analytics + Knowledge Growth + Testing + Documentation**
+
+The final system demonstrates how AI agents, semantic search, vector databases, analytics, and continuous knowledge growth can work together to support automated software defect management.

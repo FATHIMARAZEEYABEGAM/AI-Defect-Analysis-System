@@ -1,0 +1,189 @@
+# DEFECT TRACKER
+
+## Project Name
+
+**AI Powered Defect Analysis System with Intelligent Fix Recommendation Assistance**
+
+## Defect Tracking Purpose
+
+The Defect Tracker is used to record, monitor, analyze, and track software defects identified during development and testing. Each defect is assigned a unique ID and tracked from initial reporting through analysis, resolution, verification, and closure.
+
+---
+
+## Defect Status
+
+* **Open** – Defect has been identified and submitted.
+* **Under Analysis** – AI agents are analyzing the defect.
+* **In Progress** – Developer is working on the identified issue.
+* **Resolved** – Fix has been implemented.
+* **Verified** – Fix has been tested and confirmed.
+* **Closed** – Defect has been completely resolved and verified.
+* **Reopened** – Defect reappeared after being marked resolved or closed.
+
+---
+
+## Defect Tracking Table
+
+| Defect ID | Bug Title                     | Description                                                               | Severity | Priority | Affected Component | Root Cause                         | AI Recommendation                                                     | Status      | Reported Date | Resolution                              |
+| --------- | ----------------------------- | ------------------------------------------------------------------------- | -------- | -------- | ------------------ | ---------------------------------- | --------------------------------------------------------------------- | ----------- | ------------- | --------------------------------------- |
+| DEF-001   | Application Crash After Login | Application crashes when user enters valid login credentials.             | Critical | High     | Authentication     | Session initialization failure     | Validate session creation and authentication flow.                    | Resolved    | 31-08-2026    | Session initialization logic corrected. |
+| DEF-002   | Database Connection Timeout   | Application fails to retrieve data because database connection times out. | High     | High     | Database           | Database connection timeout        | Increase connection timeout and verify connection pool configuration. | In Progress | 31-08-2026    | Under investigation.                    |
+| DEF-003   | Null Pointer Exception        | Application throws an exception when accessing an uninitialized object.   | High     | High     | Backend            | Object initialization failure      | Add null validation and initialize the required object before use.    | Resolved    | 31-08-2026    | Null validation added.                  |
+| DEF-004   | API Request Failure           | API request fails and returns an unexpected server error.                 | Medium   | Medium   | REST API           | Invalid request handling           | Validate request parameters and improve exception handling.           | Open        | 31-08-2026    | Pending analysis.                       |
+| DEF-005   | Session Expiration Error      | User is unexpectedly logged out during an active session.                 | Medium   | Medium   | Session Management | Incorrect session timeout handling | Review session expiration configuration and token validation.         | Open        | 31-08-2026    | Pending investigation.                  |
+
+---
+
+# Defect Severity Levels
+
+### Critical
+
+The defect causes complete application failure, data loss, security problems, or prevents the main functionality from working.
+
+### High
+
+The defect significantly affects an important application feature but does not completely stop the system.
+
+### Medium
+
+The defect affects functionality but has a workaround or limited impact.
+
+### Low
+
+The defect has minimal impact, such as a minor UI or usability issue.
+
+---
+
+# Defect Priority Levels
+
+### High
+
+The defect should be fixed immediately because it significantly affects users or system functionality.
+
+### Medium
+
+The defect should be fixed during the current development cycle.
+
+### Low
+
+The defect can be fixed in a future development cycle.
+
+---
+
+# AI Agent Tracking
+
+| Agent                     | Responsibility                 | Output                                    |
+| ------------------------- | ------------------------------ | ----------------------------------------- |
+| Triage Agent              | Classifies the defect          | Severity, Priority, Component, Confidence |
+| Log Analysis Agent        | Analyzes logs and stack traces | Exception, Failure Point, Code Path       |
+| Root Cause Agent          | Identifies probable cause      | Root Cause and Evidence                   |
+| Duplicate Detection Agent | Finds similar historical bugs  | Duplicate Matches and Similarity          |
+| Remediation Agent         | Generates possible fixes       | Recommended Solutions                     |
+| Multi-Agent Orchestrator  | Combines agent results         | Complete Defect Analysis Report           |
+
+---
+
+# Defect Lifecycle
+
+**Defect Reported**
+
+↓
+
+**AI Analysis**
+
+↓
+
+**Triage**
+
+↓
+
+**Log Analysis**
+
+↓
+
+**Root Cause Identification**
+
+↓
+
+**Duplicate Detection**
+
+↓
+
+**Remediation Recommendation**
+
+↓
+
+**Developer Fix**
+
+↓
+
+**Testing**
+
+↓
+
+**Verified**
+
+↓
+
+**Closed**
+
+↓
+
+**Verified Bug Added to Knowledge Base**
+
+---
+
+# Milestone 4 Defect Tracking Activities
+
+The Defect Tracker is also used to support Milestone 4 activities:
+
+1. Track multiple defect submissions.
+2. Record severity and priority distribution.
+3. Identify frequently affected components.
+4. Identify recurring root causes.
+5. Monitor duplicate defects.
+6. Track defect resolution status.
+7. Record verified fixes.
+8. Add verified resolved defects to the knowledge base.
+9. Support end-to-end testing.
+10. Generate data for the Defect Pattern Analytics Dashboard.
+
+---
+
+# Defect Metrics
+
+The following metrics are monitored:
+
+* Total number of defects
+* Open defects
+* In-progress defects
+* Resolved defects
+* Closed defects
+* Critical defects
+* High-priority defects
+* Most affected components
+* Most common root causes
+* Duplicate defect count
+* Average resolution time
+* AI recommendation relevance
+
+---
+
+# Defect Closure Criteria
+
+A defect can be marked **Closed** when:
+
+* The root cause has been identified.
+* The required fix has been implemented.
+* The fix has been tested successfully.
+* No related regression issue is detected.
+* The solution has been verified.
+* The resolved defect can be added to the knowledge base.
+
+---
+
+# Final Defect Tracking Objective
+
+The Defect Tracker provides a structured way to monitor defects throughout their complete lifecycle and supports the AI-powered defect analysis pipeline.
+
+It connects defect reporting, AI analysis, resolution, verification, analytics, and knowledge-base growth into one continuous workflow.
