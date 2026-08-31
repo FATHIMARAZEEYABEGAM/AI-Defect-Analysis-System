@@ -1,0 +1,52 @@
+[
+    {
+        "test_id": "TEST-001",
+        "bug_title": "Application Crashes After Login",
+        "bug_description": "The application crashes immediately after login because the session object is not initialized.",
+        "log_text": "ERROR Authentication Failed\nERROR NullPointerException\nERROR Session Initialization Failed",
+        "stack_trace": "java.lang.NullPointerException\nat LoginController.login(LoginController.java:45)\nat LoginService.authenticate(LoginService.java:73)",
+        "expected_severity": "Critical",
+        "expected_component": "Authentication Module",
+        "expected_exception": "NullPointerException"
+    },
+    {
+        "test_id": "TEST-002",
+        "bug_title": "Database Connection Timeout",
+        "bug_description": "The application cannot connect to the database and requests fail after the connection timeout.",
+        "log_text": "ERROR Database Connection Timeout\nERROR Database unavailable",
+        "stack_trace": "DatabaseTimeoutException\nat DatabaseService.connect(DatabaseService.java:52)",
+        "expected_severity": "High",
+        "expected_component": "Database Module",
+        "expected_exception": "DatabaseTimeoutException"
+    },
+    {
+        "test_id": "TEST-003",
+        "bug_title": "API Request Fails",
+        "bug_description": "The application receives an error when sending a request to the backend API server.",
+        "log_text": "ERROR API Request Failed\nERROR Server Response Error",
+        "stack_trace": "APIException\nat ApiService.sendRequest(ApiService.java:31)",
+        "expected_severity": "Medium",
+        "expected_component": "API Module",
+        "expected_exception": "APIException"
+    },
+    {
+        "test_id": "TEST-004",
+        "bug_title": "File Upload Failure",
+        "bug_description": "Users are unable to upload documents because the file processing operation fails.",
+        "log_text": "ERROR File Upload Failed\nERROR Document Processing Error",
+        "stack_trace": "FileUploadException\nat UploadController.upload(UploadController.java:64)",
+        "expected_severity": "Medium",
+        "expected_component": "File Management Module",
+        "expected_exception": "FileUploadException"
+    },
+    {
+        "test_id": "TEST-005",
+        "bug_title": "Dashboard Button Not Displayed",
+        "bug_description": "The dashboard button is not displayed correctly on the application screen.",
+        "log_text": "ERROR UI Button Display Failure\nERROR Dashboard Rendering Error",
+        "stack_trace": "UIException\nat DashboardPage.render(DashboardPage.java:28)",
+        "expected_severity": "Low",
+        "expected_component": "User Interface",
+        "expected_exception": "Unknown Exception"
+    }
+]
